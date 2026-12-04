@@ -15,3 +15,91 @@ body {
   background-color: var(--color-navy);
   color: #ffffff;
 }
+/* 437px tak */
+@media (max-width: 437px) {
+  .hero-greeting,
+  .hero-role {
+    font-size: 5.5vw !important;
+  }
+
+  .hero-name {
+    font-size: 15vw !important;
+    white-space: nowrap;
+    margin-top: 1.5vw !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-role {
+    margin-top: 2.5vw !important;
+    margin-bottom: 0 !important;
+  }
+
+  .hero-socials {
+    margin-top: 6vw !important;
+  }
+}
+
+/* 438px se 720px tak */
+@media (min-width: 438px) and (max-width: 720px) {
+  .hero-name {
+    margin-top: 0.5rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .hero-role {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0 !important;
+  }
+
+  .hero-socials {
+    margin-top: 1.5rem !important;
+  }
+}
+/* 438px se 772px: text ka left edge image ke left edge se match */
+@media (min-width: 438px) and (max-width: 772px) {
+  .hero-name {
+    margin-left: -0.24em;
+  }
+
+  .hero-greeting,
+  .hero-role {
+    margin-left: -0.18em;
+  }
+}
+/* 437px tak: section ke top ki padding kam */
+@media (max-width: 437px) {
+  #home {
+    padding-top: 22vw !important;
+  }
+}
+/* Tablet portrait (jaise Surface Pro): content upar dikhe */
+@media (min-width: 773px) and (max-width: 1279px) and (min-aspect-ratio: 0/1) and (max-aspect-ratio: 1/1) {
+  #home {
+    min-height: auto !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    padding-top: 9rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  #home img {
+    max-width: clamp(320px, 38vw, 420px) !important;
+  }
+}
+/* iPad / chhoti laptop: 773px se 1279px, text thora bara */
+@media (min-width: 773px) and (max-width: 1279px) {
+  .hero-greeting,
+  .hero-role {
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem) !important;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 8vw, 6rem) !important;
+  }
+}
+/* 437px tak: section ke top ki padding kam, lekin navbar se kabhi kam nahi */
+@media (max-width: 437px) {
+  #home {
+    padding-top: max(6.5rem, 22vw) !important;
+  }
+}
