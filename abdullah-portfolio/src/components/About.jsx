@@ -76,9 +76,10 @@ const headingStyle =
 const roleStyle =
   "mt-2 text-[#FEC544] text-xl min-[438px]:text-4xl min-[773px]:text-xl";
 
-// Paragraph
+// Paragraph (justify: lines left aur right dono taraf barabar)
 const paragraphStyle = [
   "mt-4 min-[773px]:mt-3 leading-relaxed text-[#A3A8B2]",
+  "text-justify hyphens-auto",
   "min-[438px]:text-2xl min-[773px]:text-base",
 ].join(" ");
 
