@@ -76,11 +76,19 @@ const headingStyle =
 const roleStyle =
   "mt-2 text-[#FEC544] text-xl min-[438px]:text-4xl min-[773px]:text-xl";
 
-// Paragraph (justify: lines left aur right dono taraf barabar)
+// Paragraph
+// Mobile: justify + hyphenation (gaps kam) | iPad: left | Laptop: justify
 const paragraphStyle = [
   "mt-4 min-[773px]:mt-3 leading-relaxed text-[#A3A8B2]",
-  "text-justify hyphens-auto",
-  "min-[438px]:text-2xl min-[773px]:text-base",
+
+  // Mobile (437px tak)
+  "text-justify [hyphens:auto] [overflow-wrap:break-word] text-[15px]",
+
+  // iPad (438px se 772px)
+  "min-[438px]:text-left min-[438px]:text-2xl",
+
+  // Laptop (773px+)
+  "min-[773px]:text-justify min-[773px]:text-base",
 ].join(" ");
 
 // Info list
