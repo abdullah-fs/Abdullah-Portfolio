@@ -1,31 +1,34 @@
 import React, { useEffect, useRef, useState } from "react";
 
 // ---------- DATA ----------
-// note = card ke neeche chhoti line (marks ya status)
+// note = chhoti description | chips = marks / status
 const education = [
   {
     title: "Secondary School Certificate",
     years: "2007 - 2022",
     place: "The Knowledge School Khall",
-    note: "Matric marks: 1054/1100",
+    note: "Completed Matric with strong results.",
+    chips: ["1054 / 1100", "95.8%"],
   },
   {
     title: "Higher Secondary School",
     years: "2022 - 2024",
     place: "The Knowledge College Khall",
-    note: "Marks: 1014/1200",
+    note: "Completed Intermediate (FSc).",
+    chips: ["1014 / 1200", "84.5%"],
   },
   {
     title: "BS Software Engineering",
     years: "Nov 2024 - Nov 2028",
     place: "University of Peshawar",
-    note: "Currently in progress",
+    note: "Learning software engineering alongside freelancing.",
+    chips: ["4-year degree", "In progress"],
   },
 ];
 
 // meta = gold line (jahan se seekha ya kab kiya)
-// tech = chips (optional, 3-4 se zyada na rakho warna box bada ho jata hai)
-// link = card ke neeche link (optional)
+// tech = chips (3-4 se zyada na rakho warna box bada ho jata hai)
+// link = card ke neeche link
 const journey = [
   {
     title: "Frontend",
@@ -88,6 +91,7 @@ const journey = [
     },
   },
 ];
+
 // ---------- STYLES ----------
 // Sab cards ki minimum height yahan se control hoti hai
 const CARD_MIN_H = "min-h-[180px]";
@@ -239,6 +243,16 @@ const Journey = () => {
                   <p className={cardTitleStyle}>{e.title}</p>
                   <p className={mutedStyle}>{e.place}</p>
                   {e.note && <p className={noteStyle}>{e.note}</p>}
+
+                  {e.chips && (
+                    <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                      {e.chips.map((c) => (
+                        <span key={c} className={chipStyle}>
+                          {c}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </Step>
             ))}
