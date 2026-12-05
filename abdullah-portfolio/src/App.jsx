@@ -4,6 +4,8 @@ import About from "./components/About";
 import Services from "./components/Services";
 import Skills from "./components/Skills";
 import Journey from "./components/Journey";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
 
 function App() {
@@ -14,8 +16,9 @@ function App() {
       <About/>
       <Services/>
       <Skills/>
-     <Journey/>
-      <section id="contact" className="h-screen px-10 pt-28">Contact</section>
+      <Journey/>
+      <Contact/>
+      <Footer/>
     </>
   );
 }
