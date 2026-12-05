@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
 import Skills from "./components/Skills";
+import Journey from "./components/Journey";
 
 
 function App() {
@@ -13,7 +14,7 @@ function App() {
       <About/>
       <Services/>
       <Skills/>
-      <section id="portfolio" className="h-screen px-10 pt-28">Portfolio</section>
+     <Journey/>
       <section id="contact" className="h-screen px-10 pt-28">Contact</section>
     </>
   );

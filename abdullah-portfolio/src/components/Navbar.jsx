@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaPhoneAlt, FaBars, FaTimes } from "react-icons/fa";
 
 // ---------- DATA (yahan se naam, link aur number badlo) ----------
-const links = ["Home", "About", "Services", "Skills", "Portfolio", "Contact"];
+const links = ["Home", "About", "Services", "Skills", "Journey", "Contact"];
 const phoneNumber = "+92 313 8056055";
 const phoneLink = "tel:+923138056055";
 
