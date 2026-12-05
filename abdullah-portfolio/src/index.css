@@ -103,3 +103,15 @@ body {
     padding-top: max(6.5rem, 22vw) !important;
   }
 }
+@media (min-width: 773px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
+  #home {
+    padding-bottom: 1rem !important;
+  }
+}
+/* Tall screens (iPad Pro, Surface Pro portrait): khali space hatao */
+@media (min-width: 438px) and (max-aspect-ratio: 1/1) {
+  #about,
+  #services {
+    min-height: auto !important;
+  }
+}

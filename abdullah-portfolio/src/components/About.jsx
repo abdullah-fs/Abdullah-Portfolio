@@ -20,13 +20,13 @@ const info = [
 // ---------- STYLES ----------
 
 // Poora section
-// Top padding kam (Hero se gap kam), scroll-mt navbar ke liye
+// scroll-mt-0 aur xl:pt-20: navbar click par About thora upar se start hota hai
 const sectionStyle = [
-  "min-h-screen scroll-mt-24 bg-[#0A101E] text-white",
+  "min-h-screen scroll-mt-0 bg-[#0A101E] text-white",
   "px-[6vw] pt-6 pb-20",
   "min-[438px]:px-6 min-[438px]:pt-8",
   "min-[773px]:pt-10 min-[773px]:pb-8",
-  "xl:px-20 xl:pt-24",
+  "xl:px-20 xl:pt-20",
   "min-[1920px]:px-32 min-[1920px]:pt-28",
   "min-[2560px]:px-56",
 ].join(" ");
@@ -68,7 +68,7 @@ const imageStyle = [
 // Text wala hissa
 const textBoxStyle = "w-full min-[773px]:w-7/12";
 
-// Heading (bara text sirf 438px se 772px, 773px+ par chhota)
+// Heading
 const headingStyle =
   "text-2xl min-[438px]:text-5xl min-[773px]:text-3xl font-semibold";
 
@@ -77,7 +77,7 @@ const roleStyle =
   "mt-2 text-[#FEC544] text-xl min-[438px]:text-4xl min-[773px]:text-xl";
 
 // Paragraph
-// Mobile: justify + hyphenation (gaps kam) | iPad: left | Laptop: justify
+// Mobile: justify + hyphenation | iPad: left | Laptop: justify
 const paragraphStyle = [
   "mt-4 min-[773px]:mt-3 leading-relaxed text-[#A3A8B2]",
 
