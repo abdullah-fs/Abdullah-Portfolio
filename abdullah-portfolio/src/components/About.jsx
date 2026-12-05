@@ -22,7 +22,7 @@ const info = [
 // Poora section
 // scroll-mt-0 aur xl:pt-20: navbar click par About thora upar se start hota hai
 const sectionStyle = [
-  "min-h-screen scroll-mt-0 bg-[#0A101E] text-white",
+ "min-h-screen scroll-mt-16 min-[1024px]:scroll-mt-0 bg-[#0A101E] text-white",
   "px-[6vw] pt-6 pb-20",
   "min-[438px]:px-6 min-[438px]:pt-8",
   "min-[773px]:pt-10 min-[773px]:pb-8",
