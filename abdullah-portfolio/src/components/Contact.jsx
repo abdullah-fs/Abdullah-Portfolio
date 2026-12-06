@@ -120,13 +120,10 @@ const Contact = () => {
     message: "",
   });
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
-  const [website, setWebsite] = useState(""); // honeypot (sirf bots bharte hain)
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
     if (error) setError("");
-    if (status !== "idle" && status !== "sending") setStatus("idle");
   };
 
   // name aur message zaroori hain
@@ -144,29 +141,8 @@ const Contact = () => {
     `Subject: ${form.subject || "-"}\n\n` +
     `Message:\n${form.message}`;
 
-  // MAIN: message database me save karo
-  const saveMessage = async (e) => {
+  const sendToWhatsApp = (e) => {
     e.preventDefault();
-    if (!validate()) return;
-
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, website }),
-      });
-      if (!res.ok) throw new Error("Failed");
-
-      setStatus("success");
-      setForm({ name: "", email: "", subject: "", message: "" });
-    } catch {
-      setStatus("error");
-    }
-  };
-
-  // OPTIONAL: WhatsApp se bhejo
-  const sendToWhatsApp = () => {
     if (!validate()) return;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       buildText()
@@ -174,7 +150,6 @@ const Contact = () => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
-  // OPTIONAL: Email se bhejo
   const sendToEmail = () => {
     if (!validate()) return;
     const subject = form.subject || `Message from ${form.name}`;
@@ -308,7 +283,7 @@ const Contact = () => {
 
         {/* RIGHT: FORM */}
         <form
-          onSubmit={saveMessage}
+          onSubmit={sendToWhatsApp}
           noValidate
           className={`${cardStyle} p-5 min-[438px]:p-6 min-[900px]:col-span-3`}
         >
@@ -378,59 +353,28 @@ const Contact = () => {
             />
           </div>
 
-          {/* HONEYPOT: screen par nahi dikhta, sirf bots bharte hain */}
-          <input
-            type="text"
-            name="website"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="hidden"
-          />
-
           {error && (
             <p role="alert" className="mt-3 text-sm text-red-400">
               {error}
             </p>
           )}
-          {status === "success" && (
-            <p role="status" className="mt-3 text-sm text-green-400">
-              Thank you! Your message has been sent. I will reply soon.
-            </p>
-          )}
-          {status === "error" && (
-            <p role="alert" className="mt-3 text-sm text-red-400">
-              Could not send your message. Please try WhatsApp or email instead.
-            </p>
-          )}
 
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#FEC544] px-6 py-3 font-semibold text-[#0A101E] transition hover:scale-[1.02] disabled:opacity-60 ${focusRing}`}
-          >
-            <FaPaperPlane />
-            {status === "sending" ? "Sending..." : "Send Message"}
-          </button>
-
-          <div className="mt-3 flex flex-col gap-3 min-[600px]:flex-row">
+          <div className="mt-6 flex flex-col gap-3 min-[600px]:flex-row">
             <button
-              type="button"
-              onClick={sendToWhatsApp}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-full border border-[#FEC544] px-6 py-3 text-sm font-semibold text-[#FEC544] transition hover:bg-[#FEC544] hover:text-[#0A101E] ${focusRing}`}
+              type="submit"
+              className={`flex flex-1 items-center justify-center gap-2 rounded-full bg-[#FEC544] px-6 py-3 font-semibold text-[#0A101E] transition hover:scale-[1.03] ${focusRing}`}
             >
               <FaWhatsapp className="text-lg" />
-              Or WhatsApp
+              Send on WhatsApp
             </button>
+
             <button
               type="button"
               onClick={sendToEmail}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-[#A3A8B2] transition hover:border-[#FEC544] hover:text-[#FEC544] ${focusRing}`}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-full border border-[#FEC544] px-6 py-3 font-semibold text-[#FEC544] transition hover:bg-[#FEC544] hover:text-[#0A101E] ${focusRing}`}
             >
-              <FaEnvelope />
-              Or Email
+              <FaPaperPlane />
+              Send by Email
             </button>
           </div>
         </form>
